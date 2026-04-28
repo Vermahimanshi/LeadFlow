@@ -1,5 +1,5 @@
 // ── API Client for Lead Management ────────────────────────────────
-const API_BASE = "http://localhost:5000/api/leads";
+const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api/leads";
 
 export async function fetchLeads(params = {}) {
   const query = new URLSearchParams();

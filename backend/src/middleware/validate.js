@@ -16,8 +16,8 @@ export function validateCreateLead(req, res, next) {
 
   if (!phone || typeof phone !== "string" || phone.trim().length === 0) {
     errors.push("Phone is required and must be a non-empty string.");
-  } else if (!/^[0-9+\-\s()]{7,15}$/.test(phone.trim())) {
-    errors.push("Phone must be a valid phone number (7-15 digits).");
+  } else if (!/^[0-9]{10}$/.test(phone.trim())) {
+    errors.push("Phone number must be exactly 10 digits.");
   }
 
   if (!source || !VALID_SOURCES.includes(source)) {
